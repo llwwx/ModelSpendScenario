@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="zh-CN">
+<title id="title">输出增加后，低成本方案发生切换 示例 B · 输出倍率为 0 时 A 只需 5，倍率为 1 时 B 以 35 胜出。</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">输出增加后，低成本方案发生切换</text>
+<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<rect x="35" y="307" width="4" height="16" rx="2" fill="#f6c97c" stroke="none" opacity="1"/>
+<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">示例 B · 输出倍率为 0 时 A 只需 5，倍率为 1 时 B 以 35 胜出。</text>
+<text x="38" y="129" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="26.00" font-weight="700" letter-spacing="0" fill="#f6c97c">0×</text>
+<text x="110" y="105" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">A</text>
+<rect x="168" y="89" width="610" height="20" rx="4" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="168" y="89" width="55.4545" height="20" rx="4" fill="#f6c97c" stroke="none" opacity="1"/>
+<text x="803" y="106" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">5</text>
+<text x="847" y="105" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#f6c97c">最低</text>
+<text x="110" y="139" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">B</text>
+<rect x="168" y="123" width="610" height="20" rx="4" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="168" y="123" width="277.273" height="20" rx="4" fill="#8ebaff" stroke="none" opacity="1"/>
+<text x="803" y="140" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">25</text>
+<path d="M38 160L914 160" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="38" y="219" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="26.00" font-weight="700" letter-spacing="0" fill="#f6c97c">1×</text>
+<text x="110" y="195" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">A</text>
+<rect x="168" y="179" width="610" height="20" rx="4" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="168" y="179" width="610" height="20" rx="4" fill="#8ebaff" stroke="none" opacity="1"/>
+<text x="803" y="196" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">55</text>
+<text x="110" y="229" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">B</text>
+<rect x="168" y="213" width="610" height="20" rx="4" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="168" y="213" width="388.182" height="20" rx="4" fill="#f6c97c" stroke="none" opacity="1"/>
+<text x="803" y="230" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">35</text>
+<text x="847" y="229" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#f6c97c">最低</text>
+</svg>

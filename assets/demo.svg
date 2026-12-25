@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title" lang="en">
+<title id="title">ModelSpendScenario · Local execution</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="364" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<rect x="20" y="17" width="920" height="330" rx="13" fill="#08121f" stroke="#2a425e" opacity="1"/>
+<rect x="21" y="18" width="918" height="42" rx="12" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="21" y="38" width="918" height="22" rx="0" fill="#192f48" stroke="none" opacity="1"/>
+<circle cx="45" cy="39" r="5" fill="#ff9a9d"/>
+<circle cx="65" cy="39" r="5" fill="#ffbf81"/>
+<circle cx="85" cy="39" r="5" fill="#f6c97c"/>
+<text x="119" y="44" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Terminal · local run</text>
+<text x="911" y="44" text-anchor="end" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#f6c97c">Exit 0</text>
+<g xml:space="preserve" style="white-space:pre">
+<text x="44" y="94" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="19.00" font-weight="500" letter-spacing="0" fill="#c2d2e4">$ node -p "JSON.stringify(require('./core.cjs').analyze(</text>
+<text x="44" y="119" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="19.00" font-weight="500" letter-spacing="0" fill="#c2d2e4">    require('./examples/fixture.json'), 1).summary, null, 2)"</text>
+<path d="M44 135L909 135" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="45" y="158" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">{</text>
+<text x="45" y="191.6" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">  "tasks": 10000,</text>
+<text x="45" y="225.2" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">  "cheapest": "Deep",</text>
+<text x="45" y="258.8" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">  "cheapest_cost": 154.79999999999998,</text>
+<text x="45" y="292.4" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">  "cost_spread": 149.20000000000002</text>
+<text x="45" y="326" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#f6c97c">}</text>
+</g>
+</svg>

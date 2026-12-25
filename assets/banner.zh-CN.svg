@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="zh-CN">
+<title id="title">ModelSpendScenario · 查看输出变长时哪种方案更省。</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<path d="M555 0L429 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M587 0L461 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M619 0L493 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M651 0L525 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M683 0L557 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M715 0L589 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M747 0L621 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M779 0L653 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M811 0L685 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M843 0L717 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M875 0L749 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M907 0L781 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M939 0L813 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<path d="M971 0L845 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
+<rect x="38" y="40" width="25" height="5" rx="2" fill="#f6c97c" stroke="none" opacity="1"/>
+<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#f6c97c">成本估算</text>
+<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="46.54" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">ModelSpendScenario</text>
+<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">查看输出变长时哪种方案更省。</text>
+<rect x="40" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
+<text x="83" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">输入成本</text>
+<rect x="137" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
+<text x="180" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">缓存成本</text>
+<rect x="234" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
+<text x="277" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">输出成本</text>
+<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
+<circle cx="632" cy="62" r="5" fill="#f6c97c"/>
+<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">示例  /  A</text>
+<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#f6c97c">154.80</text>
+<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Deep 合计 · 示例 A</text>
+<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">fixture.json</text>
+</svg>

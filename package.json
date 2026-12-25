@@ -6,7 +6,7 @@
   "license": "0BSD",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test tests/core.test.cjs"
+    "test": "node --test tests/core.test.cjs tests/regression.test.cjs"
   },
   "engines": {
     "node": ">=22"

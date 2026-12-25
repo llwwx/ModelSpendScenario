@@ -1,7 +1,124 @@
-# ModelSpendScenario · 模型调用成本敏感性工作台
+<div align="center">
 
-![实际浏览器界面](assets/demo.png)
+<img src="assets/banner.zh-CN.svg" alt="ModelSpendScenario · 查看输出变长时哪种方案更省。" width="960">
 
-下载仓库并直接双击 `index.html`。无需服务器、网络、安装依赖、GPU 或 API 密钥。载入本地 JSON、编辑参数、点击 Analyze；实时切换分析控件，下载 JSON 报告。若工具产生可导出的文件，可通过 Download artifact 保存。
+**查看输出变长时哪种方案更省。**
 
-输入字段、算法及适用边界见 [英文文档](README.md)；examples 中为人工构造的可复现示例。开发与测试：Node.js 22+，运行 `npm test` 和 `npm run build`。0BSD 许可证。
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+
+[English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ModelSpendScenario/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/ModelSpendScenario/issues)
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
+
+## 使用场景
+
+一个方案可能每项任务调用两次，另一个方案可能命中更多缓存。只看单价难以取舍。示例 A 以 10,000 项任务比较两组模拟负载。
+
+- 直接比单价会忽略实际调用次数。
+- 给全部输入套用同一费率会掩盖缓存收益。
+- 输出长度变化可能颠倒成本排序。
+
+<img src="assets/concept.zh-CN.svg" alt="示例 B · 输出倍率为 0 时 A 只需 5，倍率为 1 时 B 以 35 胜出。" width="960">
+
+## 快速开始
+
+1. [下载并解压 ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
+2. **Example A** 表中 Deep 为 154.80，Compact 为 304.00。进入 **Example B**，把 **Output-token multiplier** 从 0 调到 1，观察成本排名交换。
+3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+[示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
+
+<img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · Deep 合计 · 示例 A" width="960">
+
+## 计算方法
+
+令 `k = tasks × calls_per_task / 1,000,000`，`c = cache_fraction`。未缓存和已缓存输入成本分别为 `k × input_tokens × (1 − c) × uncached_per_m` 和 `k × input_tokens × c × cached_per_m`。
+
+输出成本为 `k × output_tokens × multiplier × output_per_m`。排序按未舍入总额进行，总额相同时按方案 ID 排列。
+
+在仓库根目录使用 Node.js 22 或以上版本运行以下命令。
+
+```sh
+node -p "JSON.stringify(require('./core.cjs').analyze(require('./examples/fixture.json'), 1).summary)"
+```
+
+可把以下代码保存为仓库根目录的 `check.cjs`，运行 `node check.cjs` 接入 CI。断言针对示例 A，换数据时应相应调整。
+
+```js
+const { analyze } = require('./core.cjs');
+const data = require('./examples/fixture.json');
+const r = analyze(data, 1);
+console.log(r.summary);
+if (r.summary.cheapest !== "Deep" || r.summary.cheapest_cost > 155) process.exitCode = 1;
+```
+
+## 输入与输出
+
+| 字段 | 约束 |
+| --- | --- |
+| `tasks` | 0 到 10⁹ 的整数。 |
+| `scenarios` | 1–100 个方案，`id` 为互异非空字符串。 |
+| `input_tokens / output_tokens / calls_per_task` | 单次调用的预期词元数与每项任务的预期调用次数。允许小数，各值在 0 到 10⁹ 之间。 |
+| `uncached_per_m / cached_per_m / output_per_m` | 统一币种，每百万词元的费率，各值在 0 到 10⁹ 之间。 |
+| `cache_fraction` | 缓存输入占比，范围 0 到 1。 |
+
+**Output-token multiplier** · 0–4 (滑块步长 0.25). 网页初始值为 `1`，API 默认值为 `1`。
+
+示例 A 是完整的输入对象。调用 `analyze` 时把控件值作为第二个参数传入。
+
+```json
+{
+  "tasks": 10000,
+  "scenarios": [
+    {
+      "id": "Compact",
+      "input_tokens": 8000,
+      "output_tokens": 800,
+      "cache_fraction": 0.6,
+      "uncached_per_m": 2,
+      "cached_per_m": 0.5,
+      "output_per_m": 8,
+      "calls_per_task": 2
+    },
+    {
+      "id": "Deep",
+      "input_tokens": 12000,
+      "output_tokens": 1500,
+      "cache_fraction": 0.8,
+      "uncached_per_m": 1.5,
+      "cached_per_m": 0.3,
+      "output_per_m": 6,
+      "calls_per_task": 1
+    }
+  ]
+}
+```
+
+[预期报告](examples/fixture.report.json) 的版本为 `schema_version: 1`，包含 `summary`、`details` 和 `artifact`。`details.scenarios` 给出每个方案的三项成本与合计。`summary.cost_spread` 是最高总额减最低总额。表格保留两位小数。此工具只导出报告，`artifact` 为 `null`。
+
+## 适用边界
+
+费率由用户提供，重试需计入预期调用次数，工具费用和税费需单独估算。JavaScript 使用浮点运算，校验时请预留舍入误差。
+
+示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
+
+## 开发验证
+
+[CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
+
+```sh
+npm test
+npm run build
+git diff --exit-code -- index.html
+npm pack --dry-run
+```
+
+修改 [core.cjs](core.cjs) 或 [src](src/) 后，重新生成并一同提交 [index.html](index.html)。在干净的检出目录运行上述检查，可发现生成页与源码不同步的问题。反馈问题时请附最小合成示例。
+
+[测试](tests/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+## 许可
+
+[0BSD](LICENSE)

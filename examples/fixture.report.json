@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "tasks": 10000,
+    "cheapest": "Deep",
+    "cheapest_cost": 154.79999999999998,
+    "cost_spread": 149.20000000000002
+  },
+  "details": {
+    "output_multiplier": 1,
+    "scenarios": [
+      {
+        "id": "Deep",
+        "input": 35.999999999999986,
+        "cached": 28.799999999999997,
+        "output": 90,
+        "total": 154.79999999999998
+      },
+      {
+        "id": "Compact",
+        "input": 128,
+        "cached": 48,
+        "output": 128,
+        "total": 304
+      }
+    ]
+  },
+  "artifact": null
+}
