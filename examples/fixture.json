@@ -1,0 +1,1 @@
+{"tasks": 10000, "scenarios": [{"id": "Compact", "input_tokens": 8000, "output_tokens": 800, "cache_fraction": 0.6, "uncached_per_m": 2, "cached_per_m": 0.5, "output_per_m": 8, "calls_per_task": 2}, {"id": "Deep", "input_tokens": 12000, "output_tokens": 1500, "cache_fraction": 0.8, "uncached_per_m": 1.5, "cached_per_m": 0.3, "output_per_m": 6, "calls_per_task": 1}]}

@@ -1,0 +1,9 @@
+{
+  "type": "range",
+  "label": "Output-token multiplier",
+  "min": 0,
+  "max": 4,
+  "step": 0.25,
+  "default": 1,
+  "alternate": 2
+}

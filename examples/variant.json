@@ -1,0 +1,1 @@
+{"tasks": 5000, "scenarios": [{"id": "A", "input_tokens": 1000, "output_tokens": 1000, "cache_fraction": 0, "uncached_per_m": 1, "cached_per_m": 0, "output_per_m": 10, "calls_per_task": 1}, {"id": "B", "input_tokens": 1000, "output_tokens": 1000, "cache_fraction": 0, "uncached_per_m": 5, "cached_per_m": 0, "output_per_m": 2, "calls_per_task": 1}]}

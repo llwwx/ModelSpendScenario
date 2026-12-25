@@ -1,0 +1,29 @@
+{
+  "name": "modelspendscenario",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare planned model usage and find which cost component dominates.",
+  "license": "0BSD",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/core.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "index.html",
+    "core.cjs",
+    "build.cjs",
+    "src",
+    "examples",
+    "assets",
+    "tests",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "config.json",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ]
+}
