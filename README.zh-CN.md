@@ -18,6 +18,12 @@
 
 费率须使用相同币种，结果是按输入线性推算的预算。 [查看输入](examples/variant.json) · [核对结果](examples/break-even.json)
 
+[下载演示视频 · 33.6 秒 · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [双语字幕](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [实测导出 `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [发布页](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="输出长度如何改变最省钱的方案？" width="880"></a>
+
+解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
 ## 使用场景
 
 一个方案可能每项任务调用两次，另一个方案可能命中更多缓存。只看单价难以取舍。示例 A 以 10,000 项任务比较两组模拟负载。
