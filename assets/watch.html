@@ -8,11 +8,11 @@
     <style>
       :root {
         color-scheme: dark;
-        --accent: #94f0ad;
+        --accent: #90e5cc;
         --muted: #b9c8d9;
-        --edge: #32475f;
-        --surface: #132538;
-        --base: #091524;
+        --edge: color-mix(in srgb, var(--accent) 24%, var(--base));
+        --surface: #0e1b3d;
+        --base: #0b152c;
       }
       * {
         box-sizing: border-box;
@@ -20,7 +20,8 @@
       body {
         margin: 0;
         color: #f4f8ff;
-        background: var(--base);
+        background: radial-gradient(90vw 75vh at 13% -15%, var(--surface), var(--base));
+        min-height: 100vh;
         font:
           16px/1.5 system-ui,
           "Microsoft YaHei UI",
@@ -51,24 +52,44 @@
         min-width: 0;
         overflow-wrap: anywhere;
       }
-      em {
-        display: inline-flex;
-        align-items: end;
-        gap: 3px;
-        height: 25px;
+      .brand svg {
+        width: 32px;
+        height: 32px;
+        flex: none;
       }
-      i {
+      .rate {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      select {
+        font: inherit;
+        background: var(--surface);
+        color: inherit;
+        border: 1px solid var(--edge);
+        border-radius: 6px;
+        padding: 10px 11px;
+      }
+      select:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .scrub {
+        height: 3px;
+        background: var(--edge);
+        margin: 6px 0 0;
+        overflow: hidden;
+        border-radius: 6px;
+      }
+      #played {
         display: block;
+        transform-origin: 0;
+        transform: scaleX(0);
+        height: 100%;
         background: var(--accent);
-        height: 12px;
-        width: 5px;
-        border-radius: 3px;
-      }
-      i:nth-child(2) {
-        height: 18px;
-      }
-      i:last-child {
-        height: 24px;
       }
       header strong {
         font-size: clamp(18px, 2.3vw, 24px);
@@ -211,10 +232,10 @@
         grid-template-columns: 50px 1fr;
         text-align: left;
         padding: 10px 12px;
-        background: #0f2032;
+        background: color-mix(in srgb, var(--surface) 60%, var(--base));
       }
       li button[aria-current="true"] {
-        background: #193047;
+        background: color-mix(in srgb, var(--accent) 13%, var(--base));
         border-color: var(--accent);
       }
       time {
@@ -285,9 +306,23 @@
     <main>
       <header>
         <div class="brand">
-          <em aria-hidden="true"><i></i><i></i><i></i></em><strong>ModelSpendScenario</strong>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="72"
+            height="72"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="#90E5CC"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.3"
+            aria-hidden="true"
+          >
+            <path d="M4 25 11 16l5 2L28 5M4 10 11 12l6 10 11 3" />
+            <circle cx="13" cy="16" r="3" fill="#90E5CC" /></svg
+          ><strong>ModelSpendScenario</strong>
         </div>
-        <span>Inference costs / <span lang="zh-CN">推理成本</span> · 1080p · 33.6 s</span>
+        <span>Inference costs / <span lang="zh-CN">推理成本</span> · 1080p · 34.0 s</span>
       </header>
       <h1>At what output length does the cheaper option change?</h1>
       <p class="question" lang="zh-CN">输出长度如何改变最省钱的方案？</p>
@@ -302,6 +337,7 @@
             ></video
             ><button type="button" id="posterplay" aria-label="Play from GitHub / 在线观看"></button>
           </div>
+          <div aria-hidden="true" class="scrub"><span id="played"></span></div>
           <nav aria-label="Playback / 播放">
             <button type="button" id="play">
               Play from GitHub / <span lang="zh-CN">在线播放</span>
@@ -310,6 +346,14 @@
               >Open local MP4 / <span lang="zh-CN">选取本地视频</span
               ><input type="file" accept="video/mp4,.mp4" id="local"
             /></label>
+            <label class="rate"
+              >Speed / 倍速<select id="speed">
+                <option value=".75">0.75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+              </select></label
+            >
           </nav>
           <small id="note" role="status"
             >Play or choose a chapter to stream from GitHub. You can also open the downloaded MP4
@@ -345,22 +389,24 @@
             <li>
               <button type="button" data-start="16.3">
                 <time datetime="PT16.3S">00:16</time
-                ><span
-                  >Shorter responses favor A. Its total falls to 17.5, compared with 27.5 for B.</span
-                ><span lang="zh-CN">回答变短后，A 方案更便宜。其成本降至 17.5，B 方案为 27.5。</span>
+                ><span>A now costs 17.5 and B costs 27.5. Try 0.5× to find the tie.</span
+                ><span lang="zh-CN">此时 A 费用为 17.5，B 为 27.5。试试 0.5×，查看两者持平的位置。</span>
               </button>
             </li>
             <li>
               <button type="button" data-start="22.3">
                 <time datetime="PT22.3S">00:22</time
-                ><span>At 0.5×, both totals are 30. The shared endpoint is a tie.</span
-                ><span lang="zh-CN">倍率为 0.5× 时，两种方案的总成本都是 30，交点处没有价差。</span>
+                ><span
+                  >At 0.5×, both totals are 30. Beyond that point the green line rises more slowly.</span
+                ><span lang="zh-CN"
+                  >倍率为 0.5× 时，两种方案均为 30。越过交点后，绿色曲线上升更慢。</span
+                >
               </button>
             </li>
             <li>
-              <button type="button" data-start="28.0">
-                <time datetime="PT28.0S">00:27</time
-                ><span>Save the cost ranges. These estimates use the example prices you supplied.</span
+              <button type="button" data-start="28.4">
+                <time datetime="PT28.4S">00:28</time
+                ><span>Save the cost ranges. The result depends on the example prices you supplied.</span
                 ><span lang="zh-CN">导出各自占优的区间。这里使用示例中的价格，不代表实时费率。</span>
               </button>
             </li>
@@ -371,23 +417,23 @@
         <div>
           <a
             id="mp4"
-            href="https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4"
-            >MP4 · 3.0 MB</a
+            href="https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/model-spend-scenario-demo.mp4"
+            >MP4 · 2.8 MB</a
           >
           <a
-            href="https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt"
+            href="https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/model-spend-scenario-demo.vtt"
             >Captions / <span lang="zh-CN">字幕</span></a
           ><a
-            href="https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json"
+            href="https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/break-even.json"
             >Output / <span lang="zh-CN">导出结果</span></a
           >
-          <a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230"
+          <a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/showcase-20261230"
             >Release / <span lang="zh-CN">发布页</span></a
           >
         </div>
         <a
-          href="https://github.com/llwwx/ModelSpendScenario/commit/d866d9acbc4dcecaf389c7d1d0f64fc29ae2e121"
-          >d866d9acbc</a
+          href="https://github.com/llwwx/ModelSpendScenario/commit/86f33e4502f998449c1b86754cef843798e05f2b"
+          >86f33e4502</a
         >
       </footer>
     </main>
@@ -414,7 +460,18 @@
           "无法播放时，请下载 MP4，再选取本地视频。",
         );
       }
+      const rate = find("#speed");
+      function updateRate() {
+        player.defaultPlaybackRate = player.playbackRate = Number(rate.value);
+      }
+      rate.addEventListener("change", updateRate);
+      player.addEventListener("loadedmetadata", updateRate);
       function selectChapter() {
+        const fraction =
+          Number.isFinite(player.duration) && player.duration > 0
+            ? Math.min(1, player.currentTime / player.duration)
+            : 0;
+        find("#played").style.transform = "scaleX(" + fraction + ")";
         let current = 0;
         chapters.forEach((el, i) => {
           if (player.currentTime + 0.005 >= Number(el.dataset.start)) current = i;
@@ -461,10 +518,10 @@
         const version = ++sequence;
         pick.value = "";
         try {
-          if (file.size !== 2974351) throw new Error();
+          if (file.size !== 2823433) throw new Error();
           const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
           const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-          if (hex !== "ae3fe1e4e1f86d7596baa7836be7fafa14c714ad33af8a642221910cde3e29ac")
+          if (hex !== "095670f9c0ce2f8cf15fdb976d4e9819253cac2f01379e32782e1cc16d140089")
             throw new Error();
           if (version !== sequence) return;
           if (local) URL.revokeObjectURL(local);

@@ -14,9 +14,9 @@
 
 Use the same currency for every rate. This is a linear estimate based on your inputs. [See the input](examples/variant.json) · [Check the result](examples/break-even.json)
 
-**Earlier interface** · [Download demo · 33.6 s · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [Bilingual captions](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [Actual export `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [Release](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
+[Download demo · 34.0 s · 1080p · 2.8 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/model-spend-scenario-demo.mp4) · [Bilingual captions](https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/model-spend-scenario-demo.vtt) · [Actual export `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/showcase-20261230/break-even.json) · [Release](https://github.com/llwwx/ModelSpendScenario/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="At what output length does the cheaper option change?" width="880"></a>
+<a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="At what output length does the cheaper option change?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 
