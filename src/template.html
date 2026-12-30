@@ -2,505 +2,1295 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare model inference costs as output grows. Find break-even points and see which pricing plans never become the cheapest."
+    />
     <title>ModelSpendScenario</title>
     <style>
       :root {
-        color-scheme: dark;
-        font-family: "Segoe UI", system-ui, sans-serif;
-        --accent: #8ae6b9;
-        --surface: #142238;
-        --edge: #31435a;
-        --muted: #afc1d8;
-        --ink: #f3f7ff;
-        background: #0a1220;
-        color: var(--ink);
+        color-scheme: light;
+        --page: #edf3f8;
+        --paper: #ffffff;
+        --ink: #112948;
+        --muted: #54687e;
+        --edge: #d2dfea;
+        --accent: #2453bc;
+        --on: #ffffff;
+        --soft: #e5edff;
+        --second: #007d7a;
+        --third: #d47732;
+        --radius: 14px;
+        --sm: 8px;
+        --metrics: 4;
+        --warning: #a43a25;
+        --subtle: color-mix(in srgb, var(--page) 72%, var(--paper));
       }
+      /* Surfaces, type and controls */
       * {
         box-sizing: border-box;
       }
-      body {
-        margin: 0;
-        background: radial-gradient(
-          ellipse at 12% 0%,
-          color-mix(in srgb, var(--accent) 8%, transparent),
-          transparent 50%
-        );
+      html {
+        background: var(--page);
+        color: var(--ink);
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        scroll-padding: 16px;
       }
-      main {
-        max-width: 1472px;
-        padding: 26px 36px 36px;
-        margin: auto;
-      }
-      .hero,
-      .toolbar,
-      .insight,
-      .actions,
-      .samples,
-      .options {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .hero {
-        padding: 0 0 20px;
-        gap: 12px;
-      }
-      .eyebrow,
-      .step {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--accent);
-      }
-      .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .eyebrow:before {
-        content: "";
-        background: var(--accent);
-        height: 3px;
-        width: 24px;
-        border-radius: 2px;
-      }
-      h1 {
-        font-size: clamp(26px, 3.3vw, 44px);
-        line-height: 1.1;
-        margin: 7px 0;
-        letter-spacing: -0.042em;
-        font-weight: 650;
-      }
+      body,
       h1,
-      p,
       h2,
       h3,
-      .helper,
-      button,
-      .status,
-      .barrow,
-      .insight {
-        overflow-wrap: anywhere;
-      }
-      h2,
-      h3 {
+      p,
+      pre {
         margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        min-width: 0;
+        max-width: 100%;
+        accent-color: var(--accent);
+      }
+      button,
+      select,
+      summary,
+      input[type="file"],
+      input[type="range"] {
+        cursor: pointer;
+      }
+      button,
+      a,
+      select,
+      summary {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      select {
+        border-radius: var(--sm);
+        border: 1px solid var(--edge);
+        background: var(--paper);
         font-weight: 600;
-        letter-spacing: -0.015em;
+        font-size: 13px;
+      }
+      button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
         line-height: 1.35;
+        min-height: 38px;
+        padding: 8px 14px;
+        transition:
+          background-color 0.15s,
+          box-shadow 0.15s;
+      }
+      button:disabled {
+        opacity: 0.52;
+        cursor: default;
+      }
+      button:not(:disabled):hover,
+      select:hover {
+        border-color: var(--accent);
+        background: var(--soft);
+      }
+      button svg {
+        flex-shrink: 0;
+      }
+      .primary,
+      button.primary:not(:disabled):hover {
+        color: var(--on);
+        background: var(--accent);
+        border-color: transparent;
+      }
+      button.primary:not(:disabled):hover {
+        filter: brightness(0.94);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      a {
+        text-decoration-thickness: 1px;
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
       }
       h2 {
-        font-size: 19px;
+        font-size: clamp(24px, 2.2vw, 32px);
+        letter-spacing: -0.038em;
+        font-weight: 650;
+        line-height: 1.2;
       }
       h3 {
-        font-size: 17px;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.022em;
+        line-height: 1.35;
       }
-      p {
-        line-height: 1.45;
+      code,
+      pre,
+      textarea,
+      output {
+        font:
+          13px/1.55 "Cascadia Mono",
+          Consolas,
+          monospace;
+        tab-size: 2;
+      }
+      .wrap {
+        width: min(94%, 1390px);
+        margin-inline: auto;
+      }
+      .masthead {
+        background: var(--paper);
+        border-bottom: 1px solid var(--edge);
+      }
+      .brand,
+      .identity,
+      .masthead .wrap,
+      .toolbar,
+      .samples,
+      .actions,
+      .legend,
+      .insight,
+      .viewhead,
+      .details-title,
+      .offset-nav,
+      .command,
+      .welcome,
+      .shutdown,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      .toolbar,
+      .viewhead,
+      .welcome,
+      .insight,
+      footer,
+      .masthead .wrap,
+      .details-title,
+      .command {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+      }
+      .brand,
+      .identity {
+        gap: 13px;
+        min-width: 0;
+      }
+      .brand {
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border-radius: calc(var(--sm) + 1px);
+        background: var(--accent);
+        color: var(--on);
+      }
+      .masthead .wrap {
+        min-height: 69px;
+        padding-block: 12px;
+      }
+      .strap,
+      .eyebrow,
+      .viewnote,
+      .shutdown,
+      .footnote,
+      .helper,
+      footer {
         color: var(--muted);
-        margin: 8px 0 0;
-        font-size: 15px;
       }
-      .hero p {
-        margin: 0;
+      .strap,
+      .eyebrow {
+        font:
+          600 11px/1.4 "Cascadia Mono",
+          Consolas,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
       }
-      .badge {
-        border: 1px solid var(--edge);
-        border-radius: 22px;
-        padding: 8px 14px;
-        font-size: 13px;
-        color: var(--muted);
+      .strap {
+        border-left: 1px solid var(--edge);
+        padding-left: 16px;
+        margin-left: 4px;
       }
-      .badge span {
+      .eyebrow {
         color: var(--accent);
-        padding-right: 5px;
+        margin-bottom: 6px;
+      }
+      .shutdown {
+        font-size: 12px;
+        gap: 6px;
+        font-weight: 500;
+      }
+      .shutdown svg {
+        color: var(--accent);
+      }
+      .offset-nav {
+        display: none;
+      }
+      .welcome {
+        padding: 27px 0 23px;
+        gap: 15px;
+      }
+      .welcome .helper {
+        margin-top: 6px;
+        max-width: 650px;
+        font-size: 14px;
+      }
+      .samples {
+        border: 1px solid var(--edge);
+        background: var(--paper);
+        padding: 4px;
+        border-radius: calc(var(--sm) + 4px);
+        gap: 2px;
+      }
+      .samples button {
+        display: grid;
+        justify-items: start;
+        grid-template-columns: 1fr;
+        gap: 1px;
+        padding: 7px 15px;
+        min-width: 120px;
+        border: none;
+        text-align: left;
+        color: var(--muted);
+        background: transparent;
+      }
+      .samples button[aria-pressed="true"] {
+        background: var(--soft);
+        color: var(--accent);
+      }
+      .samples small {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .samples span {
+        font-size: 13px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .samples button[aria-pressed="true"] span {
+        color: inherit;
       }
       .layout {
         display: grid;
-        grid-template-columns: minmax(320px, 30%) minmax(0, 1fr);
-        gap: 20px;
+        grid-template-columns: minmax(308px, 28.3%) minmax(0, 1fr);
         align-items: start;
+        gap: 22px;
       }
-      .panel {
+      .panel,
+      .layout > *,
+      #metrics,
+      #resultBlock,
+      .chart,
+      .source,
+      .results,
+      .highlight,
+      .overview,
+      .control {
         min-width: 0;
+      }
+      .source,
+      .overview,
+      .highlight,
+      .chart,
+      .raw-view,
+      .cards {
         border: 1px solid var(--edge);
-        border-radius: 17px;
-        background: var(--surface);
-        padding: 20px;
+        border-radius: var(--radius);
+        background: var(--paper);
       }
-      .toolbar {
-        margin-bottom: 12px;
+      .source {
+        padding: 21px 21px 18px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: minmax(0, 1fr);
       }
-      .samples,
-      .actions {
-        justify-content: flex-start;
+      .source h2 {
+        font:
+          650 17px/1.35 "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
         gap: 8px;
       }
-      .samples {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-      label {
-        font-size: 14px;
-        font-weight: 600;
-        color: #d4e0f1;
-        display: block;
-        margin: 12px 0 7px;
-      }
-      button,
-      select,
-      input::file-selector-button {
-        border-radius: 8px;
-        border: 1px solid #425874;
-        background: #213655;
-        color: var(--ink);
-        font:
-          600 14px "Segoe UI",
-          system-ui,
-          sans-serif;
-        padding: 9px 13px;
-        cursor: pointer;
-      }
-      button:hover:not(:disabled),
-      select:hover,
-      input::file-selector-button:hover {
-        border-color: var(--accent);
-      }
-      button[aria-pressed="true"] {
-        border-color: var(--accent);
+      .source h2 svg {
         color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 9%, #0b1727);
       }
-      button.primary {
-        color: #071924;
+      .source .toolbar {
+        padding: 0 0 16px;
+        border-bottom: 1px solid var(--edge);
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .status::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        content: "";
         background: var(--accent);
-        border: 1px solid transparent;
+        flex-shrink: 0;
       }
-      button.primary:hover {
-        filter: brightness(1.1);
+      .status.error {
+        color: var(--warning);
+        font-weight: 600;
       }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
+      .status.error::before {
+        background: currentColor;
       }
-      :focus-visible {
-        outline: 3px solid #fff;
-        outline-offset: 3px;
+      .status.error:before {
+        border-radius: 1px;
+      }
+      label,
+      .field-title {
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .control > label {
+        display: block;
       }
       select,
-      input[type="file"],
-      input[type="range"],
+      input[type="number"],
       textarea {
-        display: block;
+        border: 1px solid var(--edge);
+        background: var(--subtle);
+        border-radius: var(--sm);
         width: 100%;
-        min-width: 0;
+        padding: 10px 12px;
+        margin-top: 7px;
       }
-      input[type="file"] {
+      select {
+        font-weight: 500;
+        padding-right: 16px;
+        height: 42px;
+      }
+      textarea {
+        vertical-align: top;
+        resize: vertical;
+        height: 224px;
+        min-height: 90px;
+        line-height: 1.55;
         font-size: 13px;
+        padding: 13px;
+        font-variant-ligatures: none;
+      }
+      textarea:focus,
+      input:focus,
+      select:focus {
+        background: var(--paper);
+      }
+      details label {
+        display: block;
+        margin-top: 12px;
         color: var(--muted);
       }
+      details textarea:not(#input) {
+        height: 98px;
+      }
+      details[open] > button {
+        margin-top: 12px;
+      }
+      details[open] > summary {
+        color: var(--accent);
+      }
+      summary {
+        font-size: 13px;
+        font-weight: 600;
+        padding-block: 2px;
+        overflow-wrap: anywhere;
+      }
+      summary::marker {
+        color: var(--accent);
+      }
       input[type="range"] {
-        accent-color: var(--accent);
-        margin: 6px 0;
+        display: block;
+        width: 100%;
+        margin: 13px 0 0;
         height: 20px;
       }
-      output,
-      .accent {
-        color: var(--accent);
-        font-weight: 650;
-        font-variant-numeric: tabular-nums;
-      }
-      .control {
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--edge);
-        margin-bottom: 12px;
-      }
-      .control label {
-        margin-bottom: 8px;
-      }
-      .control output {
+      output {
         float: right;
-        margin-top: 0;
+        padding: 1px 8px;
+        background: var(--soft);
+        color: var(--accent);
+        font-weight: 700;
+        border-radius: var(--sm);
       }
-      textarea {
-        font:
-          13px/1.5 Consolas,
-          "Cascadia Mono",
-          monospace;
-        height: 228px;
-        background: #091524;
-        color: #d5e6fb;
-        border: 1px solid #384e69;
-        border-radius: 10px;
-        padding: 12px;
-        resize: vertical;
+      .command {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .command button {
+        padding: 10px 8px;
+        white-space: normal;
+      }
+      .source .helper {
+        border-top: 1px solid var(--edge);
+        padding-top: 14px;
       }
       #run {
-        width: 100%;
-        margin-top: 10px;
+        font-size: 14px;
       }
-      #status {
+      .helper,
+      footer {
+        line-height: 1.62;
         font-size: 13px;
-        color: var(--accent);
-        font-weight: 500;
+        overflow-wrap: anywhere;
       }
-      #status.error {
-        color: #ffc2a8;
+      .sr {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .results,
+      .results #resultBlock {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        grid-template-columns: minmax(0, 1fr);
       }
       .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-        gap: 8px;
-        margin-bottom: 14px;
+        grid-template-columns: repeat(var(--metrics), minmax(0, 1fr));
+        overflow: hidden;
+      }
+      .cards:empty {
+        display: none;
       }
       .card {
-        padding: 13px 12px;
-        border-radius: 11px;
-        background: #0c1828;
+        display: grid;
+        gap: 5px;
+        align-content: start;
         min-width: 0;
+        padding: 17px 18px;
+        position: relative;
+      }
+      .card + .card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        height: 52%;
+        top: 24%;
+        width: 1px;
+        background: var(--edge);
+      }
+      .card b {
+        font-size: clamp(20px, 2.05vw, 30px);
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .card small {
         font-size: 12px;
-        line-height: 1.2;
-        letter-spacing: 0.02em;
+        font-weight: 500;
         color: var(--muted);
-        display: block;
-        text-transform: none;
+        line-height: 1.35;
       }
-      .card b {
-        font:
-          600 clamp(17px, 1.55vw, 22px)/1.2 Consolas,
-          monospace;
-        display: block;
-        margin-top: 7px;
-        overflow-wrap: anywhere;
+      .card:nth-child(3) b {
+        color: var(--accent);
       }
-      .highlight {
-        background: color-mix(in srgb, var(--accent) 6%, #0d1b2c);
-        border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--edge));
-        border-radius: 12px;
-        padding: 14px 16px;
+      .viewnote {
+        font-size: 12px;
+        font-weight: 500;
       }
-      .highlight .actions {
-        margin-top: 10px;
+      .overview,
+      .highlight,
+      .chart {
+        padding: 20px 22px;
+      }
+      .viewhead {
+        margin-bottom: 15px;
       }
       .highlight .toolbar {
-        margin: 0 0 9px;
+        margin-bottom: 12px;
       }
       .highlight button {
-        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 12px;
+        min-height: 32px;
         padding: 6px 10px;
+        gap: 6px;
+      }
+      .highlight button svg {
+        width: 15px;
       }
       .insight {
-        font-size: 15px;
-        justify-content: flex-start;
-        gap: 6px;
-        margin-bottom: 5px;
-        line-height: 1.4;
+        color: var(--ink);
+        font-size: 14px;
+        display: block;
+        overflow-wrap: anywhere;
       }
       .insight strong {
-        color: var(--accent);
-        font-size: 19px;
-        letter-spacing: -0.02em;
+        font-weight: 650;
       }
       .insight .accent {
-        margin-left: auto;
-        font-size: 15px;
+        color: var(--accent);
+        font-weight: 600;
+        display: inline-block;
+        margin-left: 12px;
       }
-      .gauge {
-        height: 6px;
-        margin: 9px 0;
-        background: #415a77;
-        border-radius: 3px;
+      #diagnostic p {
+        margin-top: 9px;
       }
-      .gauge i {
-        display: block;
-        height: 100%;
-        background: var(--accent);
-        border-radius: 3px;
+      #diagnostic .helper {
+        margin-top: 10px;
       }
-      .chart {
-        margin: 15px 0 13px;
-        overflow: hidden;
+      #diagnostic + .actions {
+        margin-top: 10px;
       }
-      .chart h3 {
-        margin: 16px 0 7px;
+      #diagnostic .actions {
+        margin-top: 14px;
       }
-      .chart svg {
-        max-width: 100%;
-        height: auto;
-        display: block;
-        margin: auto;
-        max-height: 340px;
+      .chart > h3,
+      .chart > p {
+        margin-block: 10px 12px;
+      }
+      .chart > h3:first-child {
+        margin-top: 0;
+      }
+      .chart:empty {
+        display: none;
       }
       .scroll {
-        max-height: 385px;
+        min-width: 0;
+        max-height: 390px;
         overflow: auto;
-        margin: 8px 0;
+        margin: 13px 0 8px;
+        border: 1px solid var(--edge);
+        border-radius: var(--sm);
+      }
+      .scroll:first-child {
+        margin-top: 0;
+      }
+      .scroll:last-child {
+        margin-bottom: 0;
       }
       table {
         border-collapse: collapse;
         width: 100%;
-        font-size: 14px;
-      }
-      th,
-      td {
-        padding: 8px 10px;
+        font-size: 13px;
         text-align: left;
-        border-bottom: 1px solid var(--edge);
+      }
+      td,
+      th {
+        padding: 9px 12px;
+        max-width: 260px;
+        min-width: 64px;
+        vertical-align: top;
         overflow-wrap: anywhere;
-        max-width: 240px;
-        min-width: 62px;
+        line-height: 1.45;
+        text-align: left;
       }
       th {
-        background: #243852;
-        color: #c5d6eb;
         position: sticky;
         top: 0;
-        font-size: 13px;
+        z-index: 1;
+        background: var(--subtle);
         font-weight: 600;
+        color: var(--muted);
+        font-size: 12px;
       }
       td {
         font:
-          14px/1.45 Consolas,
+          13px/1.5 "Cascadia Mono",
+          Consolas,
           monospace;
+        border-top: 1px solid var(--edge);
+        white-space: pre-wrap;
+      }
+      tr:hover td {
+        background: var(--subtle);
+      }
+      .actions {
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .actions #artifact {
+        background: var(--accent);
+        color: var(--on);
+        border-color: transparent;
+      }
+      .raw-view {
+        padding: 14px 20px;
+      }
+      #output,
+      .plain,
+      .hunk pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #output {
+        padding: 14px;
+        background: var(--subtle);
+        margin-top: 12px;
+        max-height: 370px;
+        overflow: auto;
+      }
+      footer {
+        margin: 24px auto;
+        border-top: 1px solid var(--edge);
+        padding: 16px 0 10px;
+      }
+      footer a {
+        display: flex;
+        gap: 5px;
+      }
+      .results:has(#resultBlock[hidden])::before {
+        content: "Results refresh after a valid analysis.";
+        border: 1px dashed var(--edge);
+        padding: 35px 20px;
+        text-align: center;
+        border-radius: var(--radius);
+        color: var(--muted);
+        background: var(--paper);
+      }
+      @media (max-width: 1160px) {
+        .wrap {
+          width: 95%;
+        }
+        .layout {
+          grid-template-columns: minmax(288px, 30%) minmax(0, 1fr);
+          gap: 16px;
+        }
+        .source {
+          padding: 18px;
+        }
+        .overview,
+        .highlight,
+        .chart {
+          padding: 18px;
+        }
+        .card {
+          padding: 15px 12px;
+        }
+        .card b {
+          font-size: 21px;
+        }
+        .card small {
+          font-size: 12px;
+        }
+        .strap {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .wrap {
+          width: min(93%, 780px);
+        }
+        .welcome {
+          padding-block: 20px;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+        .welcome > div {
+          max-width: 100%;
+        }
+        .offset-nav {
+          display: flex;
+          gap: 15px;
+          align-items: center;
+        }
+        .offset-nav a {
+          font-size: 13px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-weight: 600;
+        }
+        .samples {
+          width: fit-content;
+        }
+        .masthead .wrap {
+          min-height: 60px;
+        }
+        textarea {
+          height: 150px;
+        }
+        .source {
+          gap: 13px;
+        }
+        .shutdown {
+          display: none;
+        }
+        .source .helper {
+          font-size: 12.5px;
+        }
+        .wrap .layout .panel {
+          min-width: 0;
+        }
+        .status {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 620px) {
+        .wrap {
+          width: calc(100% - 28px);
+        }
+        .masthead .wrap {
+          gap: 10px;
+        }
+        .brand {
+          gap: 9px;
+        }
+        h1 {
+          font-size: 17.5px;
+        }
+        .brand-icon {
+          width: 30px;
+          height: 30px;
+        }
+        .brand-icon svg {
+          width: 20px;
+          height: 20px;
+        }
+        .offset-nav a {
+          font-size: 12px;
+          gap: 3px;
+        }
+        .offset-nav a svg {
+          display: none;
+        }
+        .welcome .helper {
+          font-size: 13px;
+        }
+        .samples {
+          width: 100%;
+        }
+        .samples button {
+          width: 50%;
+          padding: 8px 10px;
+          min-width: 0;
+          align-self: stretch;
+        }
+        .samples span {
+          font-size: 12px;
+        }
+        .source {
+          padding: 16px;
+        }
+        .layout,
+        .results,
+        .results #resultBlock {
+          gap: 12px;
+        }
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding-block: 3px;
+        }
+        .card {
+          padding: 11px 15px;
+          gap: 3px;
+        }
+        .card:nth-child(odd)::before {
+          display: none;
+        }
+        .card small {
+          font-size: 12px;
+        }
+        .overview,
+        .highlight,
+        .chart {
+          padding: 15px;
+        }
+        .viewhead {
+          margin-bottom: 12px;
+        }
+        .toolbar,
+        .actions,
+        .command,
+        .viewhead {
+          gap: 8px 12px;
+        }
+        .actions button {
+          flex: 1 0 auto;
+          min-height: 42px;
+          max-width: 100%;
+        }
+        td,
+        th {
+          font-size: 12px;
+          padding: 8px;
+        }
+        .helper {
+          font-size: 12.5px;
+        }
+      }
+      @media (max-width: 380px) {
+        .masthead .wrap {
+          align-items: center;
+        }
+        .offset-nav a {
+          max-width: 46px;
+          text-align: right;
+          font-size: 11.5px;
+          line-height: 1.25;
+        }
+        .card {
+          padding: 11px 10px;
+        }
+        h1 {
+          font-size: 16px;
+        }
+        .status {
+          font-size: 11.5px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      .legend {
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+        margin-top: 14px;
+      }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .swatch::before {
+        content: "";
+        display: inline-block;
+        width: 12px;
+        height: 8px;
+        background: var(--swatch, var(--accent));
+        border-radius: 2px;
+        flex: none;
+      }
+      .swatch.warning {
+        --swatch: var(--third);
+      }
+      .swatch.second {
+        --swatch: var(--second);
+      }
+      .swatch.baseline {
+        --swatch: color-mix(in srgb, var(--muted) 54%, var(--edge));
+      }
+      .plot {
+        width: 100%;
+        height: auto;
+        max-height: 232px;
+        display: block;
+        margin-inline: auto;
+        overflow: visible;
+        font:
+          12px/1.4 "Cascadia Mono",
+          Consolas,
+          monospace;
+      }
+      @media (max-width: 540px) {
+        .overview:has(.plot) {
+          overflow-x: auto;
+        }
+        .plot {
+          min-width: 414px;
+        }
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: minmax(100px, 1fr) minmax(110px, 3fr) minmax(86px, auto);
+        gap: 14px;
+        align-items: stretch;
+      }
+      .timeline .task,
+      .timeline code {
+        align-self: center;
+        overflow-wrap: anywhere;
+        min-width: 0;
+        font-size: 13px;
+      }
+      .task b {
+        font-weight: 600;
+      }
+      .task span {
+        margin-left: 10px;
+        color: var(--muted);
+      }
+      .timeline code {
+        color: var(--muted);
+        text-align: right;
+        font-size: 12px;
+      }
+      .rail {
+        min-height: 35px;
+        position: relative;
+        background: linear-gradient(90deg, var(--edge) 1px, transparent 1px) 0 0/12.5% 100%;
+        border-right: 1px solid var(--edge);
+      }
+      .rail i {
+        position: absolute;
+        background: var(--accent);
+        border-radius: 3px;
+        top: 9px;
+        height: 17px;
+        max-width: 100%;
+      }
+      .rail .marker {
+        width: 2px;
+      }
+      .rail .base {
+        top: 6px;
+        height: 6px;
+        background: color-mix(in srgb, var(--muted) 54%, var(--edge));
+      }
+      .rail .trial {
+        top: 14px;
+        height: 12px;
+      }
+      .rail .deadline {
+        height: 100%;
+        width: 2px;
+        top: 0;
+        background: var(--third);
+        border-radius: 0;
+      }
+      .rail .conflict {
+        background: repeating-linear-gradient(
+          130deg,
+          var(--third) 4px,
+          var(--third) 7px,
+          #663c42 7px,
+          #663c42 9px
+        );
+        border-radius: 0;
       }
       .barrow {
         display: grid;
-        grid-template-columns: minmax(90px, 1fr) minmax(130px, 3fr) minmax(100px, 1fr);
+        grid-template-columns: minmax(84px, 1fr) minmax(80px, 3fr) minmax(96px, 1fr);
         align-items: center;
         gap: 12px;
         padding: 9px 0;
-        font-size: 14px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
       }
       .barrow b {
         font:
-          14px Consolas,
+          13px/1.35 Consolas,
           monospace;
+        font-weight: 500;
       }
       .track {
-        height: 16px;
-        background: #2e425c;
-        border-radius: 4px;
+        height: 12px;
         position: relative;
+        border-radius: 3px;
+        background: var(--edge);
       }
       .track i {
         position: absolute;
         height: 100%;
+        border-radius: 3px;
         background: var(--accent);
-        border-radius: 4px;
-        min-width: 1px;
       }
-      .plain,
-      .hunk pre,
-      #output {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        font:
-          13px/1.5 Consolas,
-          monospace;
-      }
-      .hunk {
-        border: 1px solid var(--edge);
-        border-radius: 9px;
-        padding: 10px;
-        margin: 10px 0;
-      }
-      .minus {
-        background: #4c2c3a;
-        color: #ffdbdf;
-        padding: 8px;
-      }
-      .plus {
-        background: #143f39;
-        color: #b8f9df;
-        padding: 8px;
-      }
-      .lightpreview {
-        background: #f8fafc;
-        color: #172132;
-        border-radius: 9px;
-        padding: 35px 14px;
-      }
-      details {
-        margin-top: 14px;
-      }
-      summary {
-        cursor: pointer;
-        font-size: 14px;
-        color: #c3d3e7;
-      }
-      .helper,
-      footer {
-        font-size: 13px;
-        line-height: 1.5;
-        color: var(--muted);
-      }
-      footer {
-        margin-top: 18px;
-      }
-      @media (max-width: 950px) {
-        main {
-          padding: 20px 14px;
-        }
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .panel {
-          padding: 15px;
-        }
-        .cards {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+      @media (max-width: 625px) {
+        .timeline,
         .barrow {
-          grid-template-columns: minmax(50px, 1fr) minmax(70px, 2fr) minmax(60px, 1fr);
+          grid-template-columns: minmax(55px, 1fr) minmax(52px, 1.7fr) minmax(62px, 1fr);
+          gap: 9px;
         }
-        .badge {
+        .timeline .task,
+        .timeline code,
+        .barrow,
+        .barrow b {
+          font-size: 11.5px;
+        }
+        .task span {
+          margin: 0;
+          display: block;
+        }
+      }
+
+      .cards.strip {
+        margin-bottom: 20px;
+      }
+      .raw-view .chart {
+        border: none;
+        padding: 12px 0 4px;
+      }
+      .results .status.error {
+        max-width: 100%;
+      }
+      .offset-nav a {
+        color: inherit;
+      }
+      .samples button:hover {
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .toolbar #status.error:not(:empty) {
+        min-height: 33px;
+        font-size: 13px;
+      }
+      @media (max-width: 960px) {
+        .cards.strip {
+          margin-bottom: 14px;
+        }
+        .shutdown {
           display: none;
         }
-        textarea {
-          height: 145px;
+      }
+      @media (min-width: 961px) {
+        .source {
+          position: sticky;
+          top: 15px;
         }
-        .hero {
-          padding-bottom: 12px;
+      }
+
+      @media (min-width: 961px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr) minmax(320px, 30%);
         }
-        .helper {
-          font-size: 12px;
+        .layout .source {
+          grid-area: 1 / 2;
         }
+        .layout .results {
+          grid-area: 1 / 1;
+        }
+        .strip .card {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          padding: 17px 22px;
+          gap: 9px 14px;
+        }
+        .strip .card small {
+          font-size: 13px;
+        }
+      }
+
+      .crossing {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .masthead {
+        background: #112948;
+        border-color: transparent;
+        color: white;
+      }
+      .masthead .strap,
+      .masthead .shutdown {
+        color: #bed1ed;
+      }
+      .masthead .brand-icon {
+        background: #c6dbff;
+        color: #112948;
+      }
+      .masthead .shutdown svg {
+        color: #75e3c3;
+      }
+      .cards .card:nth-child(3) b {
+        color: var(--second);
+      }
+      .card b {
+        font-weight: 650;
+      }
+      .overview {
+        background: linear-gradient(176deg, #f5f9ff 0%, #fff 75%);
+      }
+      #diagnostic .barrow:nth-child(even) .track i {
+        background: var(--second);
       }
     </style>
   </head>
-  <body>
-    <main>
-      <header class="hero">
-        <div>
-          <div class="eyebrow">Model operations · Spend planning</div>
-          <h1>ModelSpendScenario</h1>
-          <p>Find the output multiplier where the lowest-cost option changes.</p>
-        </div>
-        <div class="badge"><span>●</span> Offline · No account</div>
-      </header>
-      <section class="layout">
-        <section class="panel" aria-labelledby="inputTitle">
-          <div class="toolbar"><h2 id="inputTitle">Input workspace</h2></div>
-          <div class="samples">
-            <button id="fixture" aria-pressed="true">Example A</button
-            ><button id="variant" aria-pressed="false">Example B</button>
+  <body id="top">
+    <header class="masthead">
+      <div class="wrap">
+        <div class="identity">
+          <div class="brand">
+            <span class="brand-icon"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.3"
+                aria-hidden="true"
+              >
+                <path d="M4 25 11 16l5 2L28 5M4 10 11 12l6 10 11 3" />
+                <circle cx="13" cy="16" r="3" fill="currentColor" /></svg
+            ></span>
+            <h1>ModelSpendScenario</h1>
           </div>
+          <div class="strap">FINANCE / INFERENCE</div>
+        </div>
+        <div class="shutdown">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            aria-hidden="true"
+            fill="none"
+          >
+            <path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+          </svg>
+          Offline · Local files only
+        </div>
+        <nav class="offset-nav" aria-label="Jump to results">
+          <a href="#results"
+            >Results
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              aria-hidden="true"
+              fill="none"
+            >
+              <path d="M12 4v16M6 14l6 6 6-6" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="welcome">
+        <div>
+          <h2 id="resultTitle">Inference cost</h2>
+          <p class="helper">Find the output multiplier where the lowest-cost option changes.</p>
+        </div>
+        <div class="samples" role="group" aria-label="Load sample data">
+          <button id="fixture" aria-pressed="true">
+            <small>Example A</small><span>Cache savings</span></button
+          ><button id="variant" aria-pressed="false">
+            <small>Example B</small><span>Price crossover</span>
+          </button>
+        </div>
+      </div>
+      <div id="metrics" class="cards strip"></div>
+      <div class="layout">
+        <section class="panel source" aria-labelledby="inputTitle">
+          <div class="toolbar">
+            <h2 id="inputTitle">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                aria-hidden="true"
+                fill="none"
+              >
+                <path d="m4 15 11-11 5 5L9 20H4zM13 6l5 5" /></svg
+              >Usage and pricing
+            </h2>
+          </div>
+
           <div class="control">
             <output id="value" for="option"></output
             ><label for="option">Output-token multiplier</label
             ><input type="range" id="option" min="0" max="4" step="0.25" value="1" />
           </div>
-          <label for="input">Edit input JSON</label
-          ><textarea id="input" spellcheck="false"></textarea>
-          <button id="run" class="primary">Analyze</button>
-          <label for="file">Open local JSON</label
-          ><input id="file" type="file" accept=".json,application/json" />
+          <div class="editor">
+            <label for="input">Edit input JSON</label
+            ><textarea id="input" spellcheck="false"></textarea>
+          </div>
+
+          <div>
+            <div class="command">
+              <button id="run" class="primary">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <path d="m7 5 11 7-11 7Z" /></svg
+                >Analyze
+              </button>
+              <button id="openFile">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <path d="M6 3h8l4 4v13H6zM14 3v5h4M9 14l3-3 3 3M12 11v6" /></svg
+                >Open JSON
+              </button>
+            </div>
+            <label for="file" class="sr">Open local JSON</label
+            ><input hidden id="file" type="file" accept=".json,application/json" />
+          </div>
           <p class="helper">
             scenarios
             [{id,input_tokens,output_tokens,cache_fraction,uncached_per_m,cached_per_m,output_per_m,calls_per_task}]
@@ -508,27 +1298,68 @@
             tokens. Uses supplied rate assumptions only.
           </p>
         </section>
-        <section class="panel" aria-labelledby="resultTitle">
+        <section class="panel results" id="results" aria-labelledby="resultTitle">
           <div class="toolbar">
-            <h2 id="resultTitle">Results</h2>
             <span id="status" role="status" class="status"></span>
+            <div class="actions">
+              <button id="artifact" hidden disabled>
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                >Download artifact</button
+              ><button id="download" disabled>
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                >Download report
+              </button>
+            </div>
           </div>
-          <div id="metrics" class="cards"></div>
+
           <div id="resultBlock" hidden>
+            <section class="overview" id="overview" aria-label="Visual summary"></section>
             <section class="highlight" aria-labelledby="diagnosticTitle">
               <div class="toolbar">
                 <h3 id="diagnosticTitle">Which option wins as output grows?</h3>
-                <button id="exportExtra" disabled>Save break-even.json</button>
+                <button id="exportExtra" disabled>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.7"
+                    aria-hidden="true"
+                    fill="none"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >Save break-even.json
+                </button>
               </div>
               <div id="diagnostic"></div>
             </section>
             <div id="chart" class="chart"></div>
           </div>
-          <div class="actions">
-            <button id="download" disabled>Download report</button
-            ><button id="artifact" hidden disabled>Download artifact</button>
-          </div>
-          <details>
+          <details class="raw-view">
             <summary>Inspect result JSON</summary>
             <pre id="output"></pre>
           </details>
@@ -537,9 +1368,24 @@
             Excludes tools, taxes and retries unless included in calls_per_task.
           </p>
         </section>
-      </section>
+      </div>
       <footer>
-        Local computation · 0BSD · No network requests. Both examples use synthetic data.
+        <span>Examples use synthetic data. Processing stays in this tab. · 0BSD</span
+        ><a href="#top"
+          >Back to top
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            aria-hidden="true"
+            fill="none"
+          >
+            <path d="M12 20V4M6 10l6-6 6 6" /></svg
+        ></a>
       </footer>
     </main>
     <script>

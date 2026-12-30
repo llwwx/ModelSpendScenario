@@ -1,20 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="513" height="22" viewBox="0 0 513 22" role="img" aria-labelledby="title" lang="en">
-<title id="title">ModelSpendScenario · Node.js 22+, Dependencies 0, Version 0.1.0, License 0BSD</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="111" height="22" rx="4" fill="#192f48" stroke="none" opacity="1"/>
-<rect x="72" y="0" width="39" height="22" rx="3" fill="#f6c97c" stroke="none" opacity="1"/>
-<text x="36" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="500" letter-spacing="0" fill="#f6f9ff">Node.js</text>
-<text x="91.5" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="700" letter-spacing="0" fill="#0a1423">22+</text>
-<rect x="119" y="0" width="134" height="22" rx="4" fill="#192f48" stroke="none" opacity="1"/>
-<rect x="229" y="0" width="24" height="22" rx="3" fill="#f6c97c" stroke="none" opacity="1"/>
-<text x="174" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="500" letter-spacing="0" fill="#f6f9ff">Dependencies</text>
-<text x="241" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="700" letter-spacing="0" fill="#0a1423">0</text>
-<rect x="261" y="0" width="126" height="22" rx="4" fill="#192f48" stroke="none" opacity="1"/>
-<rect x="333" y="0" width="54" height="22" rx="3" fill="#f6c97c" stroke="none" opacity="1"/>
-<text x="297" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="500" letter-spacing="0" fill="#f6f9ff">Version</text>
-<text x="360" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="700" letter-spacing="0" fill="#0a1423">0.1.0</text>
-<rect x="395" y="0" width="118" height="22" rx="4" fill="#192f48" stroke="none" opacity="1"/>
-<rect x="467" y="0" width="46" height="22" rx="3" fill="#f6c97c" stroke="none" opacity="1"/>
-<text x="431" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="500" letter-spacing="0" fill="#f6f9ff">License</text>
-<text x="490" y="15.3" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.00" font-weight="700" letter-spacing="0" fill="#0a1423">0BSD</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="471" height="53" viewBox="0 0 471 53" role="img" aria-labelledby="title" lang="en">
+<title id="title">Node.js 22+ · Dependencies 0 · Version 0.1.0 · License 0BSD</title>
+<defs></defs>
+<rect x="0" y="0" width="471" height="53" rx="8" fill="#0F1C41" stroke="none" stroke-width="1" opacity="1"/>
+<text x="52.83" y="20" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">Node.js</text>
+<text x="52.83" y="40" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#83EDD8" xml:space="preserve" style="white-space:pre;">22+</text>
+<path d="M105.66 10L105.66 43" fill="none" stroke="#4E5B7C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="181.94" y="20" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">Dependencies</text>
+<text x="181.94" y="40" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#83EDD8" xml:space="preserve" style="white-space:pre;">0</text>
+<path d="M258.22 10L258.22 43" fill="none" stroke="#4E5B7C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="311.05" y="20" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">Version</text>
+<text x="311.05" y="40" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#F7FAFF" xml:space="preserve" style="white-space:pre;">0.1.0</text>
+<path d="M363.88 10L363.88 43" fill="none" stroke="#4E5B7C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="416.71" y="20" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">License</text>
+<text x="416.71" y="40" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#F7FAFF" xml:space="preserve" style="white-space:pre;">0BSD</text>
 </svg>

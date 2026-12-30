@@ -1,36 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="zh-CN">
-<title id="title">ModelSpendScenario · 查看输出变长时哪种方案更省。</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#f6c97c13" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#f6c97c" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#f6c97c">成本估算</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="46.54" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">ModelSpendScenario</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">查看输出变长时哪种方案更省。</text>
-<rect x="40" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="83" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">输入成本</text>
-<rect x="137" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="180" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">缓存成本</text>
-<rect x="234" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="277" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">输出成本</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#f6c97c"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">示例  /  A</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#f6c97c">154.80</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Deep 合计 · 示例 A</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">fixture.json</text>
+<title id="title">ModelSpendScenario · 找到两条成本曲线的交点。</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#132355" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M503 215 C653 322 789 290 1008 118" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 209 C653 316 789 277 1008 109" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 203 C653 310 789 264 1008 100" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 197 C653 304 789 251 1008 91" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 191 C653 298 789 238 1008 82" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 185 C653 292 789 225 1008 73" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 179 C653 286 789 212 1008 64" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 173 C653 280 789 199 1008 55" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 167 C653 274 789 186 1008 46" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 161 C653 268 789 173 1008 37" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 155 C653 262 789 160 1008 28" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 149 C653 256 789 147 1008 19" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 143 C653 250 789 134 1008 10" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 137 C653 244 789 121 1008 1" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 131 C653 238 789 108 1008 -8" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 125 C653 232 789 95 1008 -17" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M503 119 C653 226 789 82 1008 -26" fill="none" stroke="#837BF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+<path d="M555 32L555 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M585 32L585 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M615 32L615 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M645 32L645 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M675 32L675 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M705 32L705 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M735 32L735 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M765 32L765 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M795 32L795 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M825 32L825 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M855 32L855 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M885 32L885 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M915 32L915 240" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 32L915 32" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 62L915 62" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 92L915 92" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 122L915 122" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 152L915 152" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 182L915 182" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M555 212L915 212" fill="none" stroke="#7797E9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M565 225.5L923 40.5" fill="none" stroke="#8DE4CC" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="565" cy="225.5" r="5" fill="#8DE4CC" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="923" cy="40.5" r="5" fill="#8DE4CC" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M565 151.5L923 114.5" fill="none" stroke="#B6A6FF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="565" cy="151.5" r="5" fill="#B6A6FF" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="923" cy="114.5" r="5" fill="#B6A6FF" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M744 77L744 239" fill="none" stroke="#E5EDFF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.6" stroke-dasharray="4 4"/>
+<circle cx="744" cy="133" r="12" fill="#132355" stroke="#FAF9FF" stroke-width="2" opacity="1"/>
+<circle cx="744" cy="133" r="5" fill="#FAF9FF" stroke="none" stroke-width="1" opacity="1"/>
+<text x="744" y="56" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="600" letter-spacing="0" fill="#F7FAFF" xml:space="preserve" style="white-space:pre;">0.5×</text>
+<text x="565" y="262" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">0×</text>
+<text x="923" y="262" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">1×</text>
+<g transform="translate(39 27) scale(0.92)" color="#83EDD8" fill="none" stroke="#83EDD8" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 25 11 16l5 2L28 5M4 10 11 12l6 10 11 3"/><circle cx="13" cy="16" r="3" fill="currentColor"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="2" fill="#83EDD8" xml:space="preserve" style="white-space:pre;">推理费用</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="51" font-weight="680" letter-spacing="-1.6" fill="#F7FAFF" xml:space="preserve" style="white-space:pre;">ModelSpendScenario</text>
+<text x="41" y="171" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="400" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">找到两条成本曲线的交点。</text>
+<path d="M42 212L78 212" fill="none" stroke="#83EDD8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#CEDBF5" xml:space="preserve" style="white-space:pre;">成本交点</text>
+<text x="234" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#83EDD8" xml:space="preserve" style="white-space:pre;">0.5×</text>
 </svg>

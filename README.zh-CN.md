@@ -1,28 +1,30 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ModelSpendScenario · 查看输出变长时哪种方案更省。" width="730">
-
-**查看输出变长时哪种方案更省。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="ModelSpendScenario · 找到两条成本曲线的交点。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ModelSpendScenario/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/ModelSpendScenario/issues)
 
-[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+**比较缓存和输出长度变化下的推理费用，定位成本交点与始终不占优的方案。**
 
 </div>
 
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B**。全程在浏览器本地运行。
-
-比较两种模型方案在不同输出长度下的预算。示例 B 的 5,000 个任务在 0.5 倍时两种方案费用均为 **30**。低于 0.5 倍选 A，高于 0.5 倍选 B。拖动滑块即可验证。
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B · Price crossover**。全程离线。
+>
+> 比较两种模型方案在不同输出长度下的预算。示例 B 的 5,000 个任务在 0.5 倍时两种方案费用均为 **30**。低于 0.5 倍选 A，高于 0.5 倍选 B。拖动滑块即可验证。
 
 费率须使用相同币种，结果是按输入线性推算的预算。 [查看输入](examples/variant.json) · [核对结果](examples/break-even.json)
 
-[下载演示视频 · 33.6 秒 · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [双语字幕](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [实测导出 `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [发布页](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 33.6 秒 · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [双语字幕](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [实测导出 `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [发布页](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="输出长度如何改变最省钱的方案？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
 
 ## 使用场景
 
@@ -38,7 +40,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. **Example A** 表中 Deep 为 154.80，Compact 为 304.00。进入 **Example B**，把 **Output-token multiplier** 从 0 调到 1，观察成本排名交换。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+3. 用 **Open JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+**读图提示** · 进入 **Example B**，沿两条线找到交点。输出倍率为 0.5× 时两种方案的费用均为 30，之后 B 的费用上升得更慢。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -129,6 +133,8 @@ if (r.summary.cheapest !== "Deep" || r.summary.cheapest_cost > 155) process.exit
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 

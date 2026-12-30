@@ -1,28 +1,30 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ModelSpendScenario · See when a longer answer changes the cheaper plan." width="730">
-
-**See when a longer answer changes the cheaper plan.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="ModelSpendScenario · Find the point where costs cross.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ModelSpendScenario/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/ModelSpendScenario/issues)
 
-[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+**Compare model inference costs as output grows. Find break-even points and see which pricing plans never become the cheapest.**
 
 </div>
 
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B**. The page runs locally in your browser.
-
-Compare two model budgets across output lengths. In Example B, 5,000 tasks cost **30** under either plan at 0.5×. A wins below 0.5× and B above it. Move the slider to test both sides.
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B · Price crossover**. Everything runs offline.
+>
+> Compare two model budgets across output lengths. In Example B, 5,000 tasks cost **30** under either plan at 0.5×. A wins below 0.5× and B above it. Move the slider to test both sides.
 
 Use the same currency for every rate. This is a linear estimate based on your inputs. [See the input](examples/variant.json) · [Check the result](examples/break-even.json)
 
-[Download demo · 33.6 s · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [Bilingual captions](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [Actual export `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [Release](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 33.6 s · 1080p · 3.0 MB](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.mp4) · [Bilingual captions](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/model-spend-scenario-demo.vtt) · [Actual export `break-even.json`](https://github.com/llwwx/ModelSpendScenario/releases/download/demo-20261230/break-even.json) · [Release](https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/ModelSpendScenario/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="At what output length does the cheaper option change?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+
+</div>
 
 ## Why it helps
 
@@ -38,7 +40,9 @@ Token prices alone can mislead when one plan calls the model twice or serves mor
 
 1. [Download and extract the ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. In **Example A**, the table shows Deep at 154.80 and Compact at 304.00. Switch to **Example B** and move **Output-token multiplier** from 0 to 1 to see the winner change.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+3. Use **Open JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+
+**Reading the view** · In **Example B**, follow the two lines to the intersection. At 0.5× both plans cost 30. Beyond it, plan B grows more slowly.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -129,6 +133,8 @@ All rates are supplied by you. Add retries to expected calls and account separat
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 
