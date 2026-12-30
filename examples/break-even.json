@@ -1,0 +1,19 @@
+{
+  "ranges": [
+    {
+      "id": "A",
+      "fixed": 5,
+      "output": 50,
+      "from": 0,
+      "to": 0.5
+    },
+    {
+      "id": "B",
+      "fixed": 25,
+      "output": 10,
+      "from": 0.5,
+      "to": 4
+    }
+  ],
+  "dominated": []
+}

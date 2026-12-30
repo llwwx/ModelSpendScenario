@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ModelSpendScenario · See when a longer answer changes the cheaper plan." width="960">
+<img src="assets/banner.svg" alt="ModelSpendScenario · See when a longer answer changes the cheaper plan." width="730">
 
 **See when a longer answer changes the cheaper plan.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B**. The page runs locally in your browser.
+
+Compare two model budgets across output lengths. In Example B, 5,000 tasks cost **30** under either plan at 0.5×. A wins below 0.5× and B above it. Move the slider to test both sides.
+
+Use the same currency for every rate. This is a linear estimate based on your inputs. [See the input](examples/variant.json) · [Check the result](examples/break-even.json)
 
 ## Why it helps
 
@@ -31,6 +37,18 @@ Token prices alone can mislead when one plan calls the model twice or serves mor
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Deep · Example A" width="960">
+
+### Which option wins as output grows?
+
+On **Example B**, click **Save break-even.json** for the [separate diagnostic file](examples/break-even.json). **Download report** still exports the original v1 report.
+
+For each option the calculator intersects the ranges in which its fixed input cost plus scaled output cost is minimal. `from` and `to` are inclusive within 0–4×. A tie can occupy one point or an entire range. `dominated` lists options that never reach a minimum. This calculation includes crossings between slider ticks and uses unrounded costs.
+
+From the project root with Node.js 22 or newer, check `ranges[0].to` for Example B using `costFrontier`. Expected output is `0.5`.
+
+```sh
+node -p "require('./core.cjs').costFrontier(require('./examples/variant.json')).ranges[0].to"
+```
 
 ## How it works
 

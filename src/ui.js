@@ -1,55 +1,75 @@
-const $ = (id) => document.getElementById(id),
-  field = $("input"),
-  status = $("status"),
+"use strict";
+const $ = (id) => document.getElementById(id);
+const field = $("input"),
+  state = $("status"),
   metrics = $("metrics"),
   chart = $("chart"),
   output = $("output"),
   option = $("option");
 let last = null;
 let revision = 0;
+let pendingRaw = false;
+
 function val() {
   return option.type === "range" ? Number(option.value) : option.value;
 }
-function run() {
+function clearResults(message, invalid = false) {
   revision++;
   last = null;
-  $("download").disabled = true;
-  $("artifact").disabled = true;
+  for (const key of ["download", "artifact", "exportExtra"]) $(key).disabled = true;
+  for (const el of [metrics, chart, output, $("diagnostic")]) el.replaceChildren();
+  $("resultBlock").hidden = true;
+  state.textContent = message;
+  state.className = invalid ? "status error" : "status";
+}
+function card(key, value) {
+  const label = document.createElement("small");
+  const labels = {};
+  label.textContent = labels[key] ?? key.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  const text = document.createElement("b");
+  const rate = [].includes(key);
+  if (typeof value !== "number") text.textContent = value === null ? "—" : String(value);
+  else {
+    text.title = String(value);
+    text.textContent = rate ? Number((value * 100).toFixed(2)) + "%" : Number(value.toPrecision(6));
+    if (text.textContent.length > 9) text.textContent = value.toExponential(3);
+  }
+  const node = document.createElement("div");
+  node.className = "card";
+  node.append(label, text);
+  return node;
+}
+function run() {
+  clearResults("Analyzing…");
+  if (option.type === "range") $("value").textContent = String(val());
   try {
-    const data = JSON.parse(field.value),
-      r = analyze(data, val());
-    last = r;
-    status.textContent = "Ready · computed locally";
-    status.className = "status";
-    metrics.replaceChildren();
-    for (const [k, v] of Object.entries(r.summary)) {
-      const c = document.createElement("div"),
-        l = document.createElement("small"),
-        b = document.createElement("b");
-      c.className = "card";
-      l.textContent = k.replaceAll("_", " ");
-      b.textContent =
-        v === null ? "—" : typeof v === "number" ? Number(v.toPrecision(7)) : String(v);
-      c.append(l, b);
-      metrics.append(c);
-    }
+    const data = JSON.parse(field.value);
+    const r = analyze(data, val());
+    const extra = costFrontier(data, val());
+    metrics.replaceChildren(...Object.entries(r.summary).map(([key, value]) => card(key, value)));
     chart.innerHTML = render(r);
+    $("diagnostic").innerHTML = renderFrontier(extra);
     output.textContent = JSON.stringify(r, null, 2);
+    $("resultBlock").hidden = false;
+    pendingRaw = false;
+
+    last = { report: r, extra };
     $("download").disabled = false;
     $("artifact").disabled = !r.artifact;
-  } catch (e) {
-    status.textContent = "Invalid input";
-    status.className = "status error";
-    metrics.replaceChildren();
-    chart.textContent = e.message;
-    output.textContent = "";
-    last = null;
+    $("exportExtra").disabled = false;
+    state.textContent = "Ready · computed locally";
+  } catch (error) {
+    clearResults("Invalid input · " + error.message, true);
   }
-  if (option.type === "range") $("value").textContent = String(val());
 }
-function setSample(v) {
-  field.value = JSON.stringify(v, null, 2);
+function setSample(data, id) {
+  field.value = JSON.stringify(data, null, 2);
+  for (const key of ["fixture", "variant"]) $(key).setAttribute("aria-pressed", String(id === key));
   run();
+}
+function edited(message) {
+  clearResults(message);
+  for (const key of ["fixture", "variant"]) $(key).setAttribute("aria-pressed", "false");
 }
 function save(name, type, content) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -62,46 +82,40 @@ function save(name, type, content) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $("run").onclick = run;
-$("fixture").onclick = () => setSample(samples.fixture);
-$("variant").onclick = () => setSample(samples.variant);
-option.addEventListener("input", run);
+$("fixture").onclick = () => setSample(samples.fixture, "fixture");
+$("variant").onclick = () => setSample(samples.variant, "variant");
+option.addEventListener("input", () => {
+  if (!pendingRaw) run();
+});
 field.addEventListener("input", () => {
-  revision++;
-  chart.replaceChildren();
-  metrics.replaceChildren();
-  output.textContent = "";
-  $("download").disabled = true;
-  $("artifact").disabled = true;
-  last = null;
-  status.textContent = "Edited · run analysis";
+  pendingRaw = false;
+  edited("Edited · run analysis");
 });
 $("download").onclick = () =>
-  last && save("report.json", "application/json", JSON.stringify(last, null, 2));
-$("artifact").onclick = () =>
-  last?.artifact && save(last.artifact.name, last.artifact.type, last.artifact.content);
+  last && save("report.json", "application/json", JSON.stringify(last.report, null, 2));
+$("exportExtra").onclick = () =>
+  last && save("break-even.json", "application/json", JSON.stringify(last.extra, null, 2));
+$("artifact").onclick = () => {
+  const artifact = last?.report.artifact;
+  if (artifact) save(artifact.name, artifact.type, artifact.content);
+};
 $("file").addEventListener("change", async () => {
-  const f = $("file").files[0];
-  if (!f) return;
-  const id = ++revision;
-  last = null;
-  $("download").disabled = true;
-  $("artifact").disabled = true;
+  const file = $("file").files[0];
+  if (!file) return;
+  // Let the same file be selected again after an edit or rejection.
+  $("file").value = "";
+  edited("Reading file…");
+  const id = revision;
   try {
-    need(f.size <= 3000000, "File exceeds 3 MB");
-    const text = await f.text();
+    need(file.size <= 3000000, "File exceeds 3 MB");
+    const bytes = await file.arrayBuffer();
     if (id !== revision) return;
-    field.value = text;
+    field.value = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     run();
-  } catch (e) {
-    if (id !== revision) return;
-    last = null;
-    chart.replaceChildren();
-    metrics.replaceChildren();
-    output.textContent = "";
-    status.textContent = "File rejected: " + e.message;
-    $("download").disabled = true;
-    $("artifact").disabled = true;
+  } catch (error) {
+    if (id === revision) clearResults("File rejected · " + error.message, true);
   }
 });
+
 window.analyze = analyze;
-setSample(samples.fixture);
+setSample(samples.fixture, "fixture");

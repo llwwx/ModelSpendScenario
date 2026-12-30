@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ModelSpendScenario · 查看输出变长时哪种方案更省。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="ModelSpendScenario · 查看输出变长时哪种方案更省。" width="730">
 
 **查看输出变长时哪种方案更省。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/ModelSpendScenario/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B**。全程在浏览器本地运行。
+
+比较两种模型方案在不同输出长度下的预算。示例 B 的 5,000 个任务在 0.5 倍时两种方案费用均为 **30**。低于 0.5 倍选 A，高于 0.5 倍选 B。拖动滑块即可验证。
+
+费率须使用相同币种，结果是按输入线性推算的预算。 [查看输入](examples/variant.json) · [核对结果](examples/break-even.json)
 
 ## 使用场景
 
@@ -31,6 +37,18 @@
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · Deep 合计 · 示例 A" width="960">
+
+### 输出长度如何改变成本排序
+
+在 **Example B** 下点击 **Save break-even.json**，即可单独下载[示例明细](examples/break-even.json)。**Download report** 仍导出原版 v1 报告。
+
+每个方案的费用为固定输入成本加上按倍率计算的输出成本。工具求出该费用最低的区间。`from` 与 `to` 均包含端点，范围为 0 到 4 倍。并列最低可能只在一点，也可能持续整个区间。`dominated` 列出从未最低的方案。计算使用未舍入的费用，也能找到滑块刻度之间的交点。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `costFrontier`，核对示例 B 的 `ranges[0].to`，预期输出 `0.5`。
+
+```sh
+node -p "require('./core.cjs').costFrontier(require('./examples/variant.json')).ranges[0].to"
+```
 
 ## 计算方法
 

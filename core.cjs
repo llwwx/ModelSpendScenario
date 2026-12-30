@@ -129,4 +129,63 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render };
+// Each candidate costs intercept + slope * multiplier. Intersect the
+// half-intervals where it is no more expensive than each other candidate.
+function costFrontier(d) {
+  const lines = analyze(d, 1).details.scenarios.map((s) => ({
+    id: s.id,
+    fixed: s.input + s.cached,
+    output: s.output,
+  }));
+  const ranges = [];
+  for (const line of lines) {
+    let from = 0,
+      to = 4;
+    for (const other of lines) {
+      const diff = line.output - other.output;
+      const gap = other.fixed - line.fixed;
+      if (diff === 0) {
+        if (gap < 0) {
+          to = -1;
+          break;
+        }
+      } else if (diff > 0) to = Math.min(to, gap / diff);
+      else from = Math.max(from, gap / diff);
+    }
+    if (from <= to) ranges.push({ ...line, from: from || 0, to: to || 0 });
+  }
+  ranges.sort((a, b) => a.from - b.from || a.to - b.to);
+  return {
+    ranges,
+    dominated: lines.filter((l) => !ranges.some((r) => r.id === l.id)).map((l) => l.id),
+  };
+}
+function renderFrontier(x) {
+  const fmt = (v) => Number(v.toPrecision(7));
+  return (
+    x.ranges
+      .map(
+        (r) =>
+          '<div class="barrow"><span>' +
+          esc(r.id) +
+          '</span><div class="track"><i style="left:' +
+          25 * r.from +
+          "%;width:" +
+          (r.to - r.from) * 25 +
+          '%"></i></div><b>' +
+          fmt(r.from) +
+          "–" +
+          fmt(r.to) +
+          "×</b></div>",
+      )
+      .join("") +
+    '<p class="helper">Lowest cost from 0× to 4×. Shared endpoints are ties. ' +
+    (x.dominated.length
+      ? "Never cheapest · " + x.dominated.map(esc).join(", ")
+      : "Every option ties or leads somewhere.") +
+    "</p>"
+  );
+}
+
+if (typeof module !== "undefined")
+  module.exports = { analyze, render, costFrontier, renderFrontier };
